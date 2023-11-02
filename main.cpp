@@ -9,7 +9,6 @@ class bigint {
 
     long long digits[SIZE];
 
-    int length = 0;
 public:
 
     bigint(){
