@@ -30,7 +30,7 @@ public:
         cout << endl;
     }
 
-    bigint operator=(const bigint &other) {
+    bigint operator=(const bigint& other) {
         digits = other.digits;
         return *this;
     }
@@ -38,6 +38,32 @@ public:
     bigint operator=(const vector<int> &other) {
         digits = other;
         return *this;
+    }
+
+    bool operator>(const bigint& other){
+        if (this->digits.size() > other.digits.size()) return 1;
+        if (this->digits.size() < other.digits.size()) return 0;
+        for (int i = 0; i < digits.size(); ++i) {
+            if (this->digits[i] > other.digits[i]) return 1;
+            if (this->digits[i] < other.digits[i]) return 0;
+        }
+        return 0;
+    }
+
+    bool operator==(const bigint& other){
+        if (this->digits.size() != other.digits.size()) return 0;
+        for (int i = 0; i < digits.size(); ++i) {
+            if (this->digits[i] != other.digits[i]) return 0;
+        }
+        return 1;
+    }
+
+    bool operator!=(const bigint& other){
+        if (this->digits.size() != other.digits.size()) return 1;
+        for (int i = 0; i < digits.size(); ++i) {
+            if (this->digits[i] != other.digits[i]) return 1;
+        }
+        return 0;
     }
 
     bigint operator+=(const bigint &other) {
@@ -65,6 +91,13 @@ public:
     bigint operator+(const bigint &other) {
         bigint n(*this);
         n += other;
+        return n;
+    }
+
+    bigint operator+(const int& other){
+        bigint n(*this);
+        bigint oth = other;
+        n += oth;
         return n;
     }
 
@@ -208,13 +241,39 @@ public:
         return *this;
     }
 
+
+    bigint gcd(bigint other){
+        bigint num = *this;
+        if (*this == other){
+            return *this;
+        }
+        if (*this > other) return (num-other).gcd(other);
+        return num.gcd(other - num);
+    }
+
+    bool fermat(){
+        bigint num = *this;
+        bigint a = 2, a_res = 2;
+        if (num.gcd(a)!=1) return 0;
+        for (bigint i = 2; num > i; i += 1) {
+            a*=a_res;
+        }
+        while (a > num){
+            a-=num;
+        }
+        if (a == 1) return 1;
+        return 0;
+    }
+
 };
 
 
 
+
+
 int main() {
-    bigint a = 146123;
-    bigint b = 352120;
+    bigint a = 10;
+    bigint b = 9;
     bigint c;
     a.print();
     b.print();
@@ -236,15 +295,16 @@ int main() {
 //c/=53;
 //c.print();
 
-    bigint k, d;
-    k-=d;
-    k.print();
-    c*=a;
-    c.print();
-    (a*b).print();
-    a.karatsuba(b);
-    a.print();
+//    bigint k, d;
+//    k-=d;
+//    k.print();
+//    c*=a;
+//    c.print();
+//    (a*b).print();
+//    a.karatsuba(b);
+//    a.print();
 
+    cout << b.fermat() << endl;
 
     return 0;
 }
