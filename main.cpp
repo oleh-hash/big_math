@@ -40,7 +40,7 @@ public:
         return *this;
     }
 
-    bool operator>(const bigint& other){
+    bool operator>(bigint& other){
         if (this->digits.size() > other.digits.size()) return 1;
         if (this->digits.size() < other.digits.size()) return 0;
         for (int i = 0; i < digits.size(); ++i) {
@@ -49,6 +49,11 @@ public:
         }
         return 0;
     }
+
+    bool operator<(bigint& other){
+        return other>*this;
+    }
+
 
     bool operator==(const bigint& other){
         if (this->digits.size() != other.digits.size()) return 0;
@@ -136,6 +141,14 @@ public:
     bigint operator-(const bigint &other) {
         bigint n(*this);
         n -= other;
+        return n;
+    }
+
+
+    bigint operator-(const int& other){
+        bigint n(*this);
+        bigint oth = other;
+        n -= oth;
         return n;
     }
 
@@ -251,6 +264,13 @@ public:
         return num.gcd(other - num);
     }
 
+    bigint mod(bigint& modulo){
+        while (*this > modulo){
+            *this-=modulo;
+        }
+        return *this;
+    }
+
     bool fermat(){
         bigint num = *this;
         bigint a = 2, a_res = 2;
@@ -258,11 +278,50 @@ public:
         for (bigint i = 2; num > i; i += 1) {
             a*=a_res;
         }
-        while (a > num){
-            a-=num;
-        }
+        a.mod(num);
         if (a == 1) return 1;
         return 0;
+    }
+
+    bool miller(){
+        bigint num = *this;
+        bigint a = 2, a_res = 2;
+        if (num.gcd(a)!=1) return 0;
+
+        num-=1;
+        int two_pow = 0;
+        int non_odd[] = {0, 2, 4, 6, 8};
+        while (true){
+            bool odd = true;
+            for (int i = 0; i < 5; ++i) {
+                if(num.digits[0] == i){
+                    odd = false;
+                    break;
+                }
+            }
+        }
+
+        a.mod(num);
+        if (a == 1) return 1;
+
+        if ((a_res*=a_res) == (num-1)){
+            return 1;
+        }
+
+        return 0;
+    }
+
+    bigint aks() {
+//        bigint first = *this, second = *this, upd = *this;
+//        for (bigint i = 0; i < *this; i += 1) {
+//            second *= upd;
+//        }
+//        first += 1;
+//        upd = first;
+//        for (bigint i = 0; i < *this; i += 1) {
+//            first *= upd;
+//        }
+//        return first.mod()
     }
 
 };
@@ -273,7 +332,7 @@ public:
 
 int main() {
     bigint a = 10;
-    bigint b = 9;
+    bigint b = 13;
     bigint c;
     a.print();
     b.print();
@@ -304,7 +363,7 @@ int main() {
 //    a.karatsuba(b);
 //    a.print();
 
-    cout << b.fermat() << endl;
+    cout << b.miller() << endl;
 
     return 0;
 }
