@@ -284,31 +284,31 @@ public:
     }
 
     bool miller(){
-        bigint num = *this;
-        bigint a = 2, a_res = 2;
-        if (num.gcd(a)!=1) return 0;
-
-        num-=1;
-        int two_pow = 0;
-        int non_odd[] = {0, 2, 4, 6, 8};
-        while (true){
-            bool odd = true;
-            for (int i = 0; i < 5; ++i) {
-                if(num.digits[0] == i){
-                    odd = false;
-                    break;
-                }
-            }
-        }
-
-        a.mod(num);
-        if (a == 1) return 1;
-
-        if ((a_res*=a_res) == (num-1)){
-            return 1;
-        }
-
-        return 0;
+//        bigint num = *this;
+//        bigint a = 2, a_res = 2;
+//        if (num.gcd(a)!=1) return 0;
+//
+//        num-=1;
+//        int two_pow = 0;
+//        int non_odd[] = {0, 2, 4, 6, 8};
+//        while (true){
+//            bool odd = true;
+//            for (int i = 0; i < 5; ++i) {
+//                if(num.digits[0] == i){
+//                    odd = false;
+//                    break;
+//                }
+//            }
+//        }
+//
+//        a.mod(num);
+//        if (a == 1) return 1;
+//
+//        if ((a_res*=a_res) == (num-1)){
+//            return 1;
+//        }
+//
+//        return 0;
     }
 
     bigint aks() {
@@ -363,7 +363,7 @@ int main() {
 //    a.karatsuba(b);
 //    a.print();
 
-    cout << b.miller() << endl;
+    cout << b.fermat() << endl;
 
     return 0;
 }
